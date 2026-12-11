@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>‹meta name="google-site-verification"
+content="EV2wqZtZ7v5jf-
+SOGOSQI4_MtTyccqXKAkun-
+EQQ2f16Mi />
+<meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>PANPLAY</title>
+<style>
+:root {
+  --blue: #2878f0;
+  --light-blue: #edf4ff;
+  --text: #17191d;
+  --muted: #9298a3;
+  --line: #eeeeef;
+  --bg: #ffffff;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.header {
+  height: 76px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  width: 112px;
+}
+.logo-word {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1.4px;
+  line-height: 25px;
+}
+.logo-word span {
+  color: var(--blue);
+}
+.logo svg {
+  width: 105px;
+  height: 15px;
+  margin-top: -1px;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 18px 110px;
+}
+.search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+.search-icon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  stroke: #969ba5;
+  fill: none;
+  stroke-width: 1.8;
+}
+.search {
+  width: 100%;
+  height: 52px;
+  border: 0;
+  outline: none;
+  background: #f4f5f7;
+  border-radius: 17px;
+  padding: 0 16px 0 47px;
+  font-size: 15px;
+  color: var(--text);
+}
+.search::placeholder {
+  color: #9ba0aa;
+}
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -2px 28px;
+  padding: 2px;
+}
+.categories::-webkit-scrollbar {
+  display: none;
+}
+.category {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 22px;
+  padding: 10px 18px;
+  background: #f4f5f7;
+  color: #555b65;
+  font-size: 14px;
+  transition: .2s ease;
+}
+.category.active {
+  color: var(--blue);
+  background: var(--light-blue);
+  font-weight: 650;
+}
+.section-title {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+  margin: 0 0 15px;
+}
+.disclaimer {
+  color: #9a9fa8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 22px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+}
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  background: #f4f5f7;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  color: #a0a5ae;
+}
+.empty-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+}
+.empty strong {
+  display: block;
+  color: #333840;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.empty p {
+  font-size: 13px;
+  margin: 0;
+}
+.product-card {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  animation: appear .3s ease both;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.product-card:active {
+  transform: scale(.97);
+}
+.product-image {
+  height: 135px;
+  background: #f3f5f8;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+}
+.product-image svg {
+  width: 43px;
+  height: 43px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.4;
+}
+.product-info {
+  padding: 12px;
+}
+.product-name {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.product-price {
+  font-size: 16px;
+  font-weight: 750;
+}
+.product-category {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.page {
+  display: none;
+  animation: appear .25s ease;
+}
+.page.active {
+  display: block;
+}
+.page-heading {
+  font-size: 24px;
+  font-weight: 750;
+  margin: 8px 0 20px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 17px 0 8px;
+}
+.field {
+  width: 100%;
+  border: 1px solid #e8e9ec;
+  background: #f8f9fa;
+  border-radius: 13px;
+  padding: 14px;
+  outline: none;
+  font-size: 15px;
+}
+.field:focus {
+  border-color: var(--blue);
+}
+textarea.field {
+  min-height: 95px;
+  resize: vertical;
+}
+.primary-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  padding: 15px;
+  margin-top: 20px;
+  transition: .2s ease;
+}
+.primary-btn:active {
+  transform: scale(.98);
+  opacity: .85;
+}
+.secondary-text {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.info-card {
+  background: #f7f8fa;
+  padding: 17px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+.info-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  backdrop-filter: blur(18px);
+}
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #969ba5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 57px;
+  padding: 5px 7px;
+  border-radius: 13px;
+  font-size: 10px;
+  transition: .2s ease;
+}
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-item.active {
+  color: var(--blue);
+}
+.nav-item.active svg {
+  stroke-width: 2.2;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0,0,0,.35);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-backdrop.show {
+  display: flex;
+  animation: fade .2s ease;
+}
+.modal {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 25px 25px 0 0;
+  padding: 24px 20px calc(25px + env(safe-area-inset-bottom));
+  animation: slideUp .3s ease;
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-top h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.close-btn {
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f2f4;
+  font-size: 20px;
+  color: #666;
+}
+.modal-price {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+.notice {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9298a3;
+  margin-top: 13px;
+}
+@keyframes appear {
+  from {opacity:0; transform:translateY(7px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@keyframes fade {
+  from {opacity:0}
+  to {opacity:1}
+}
+@keyframes slideUp {
+  from {transform:translateY(35px);opacity:.6}
+  to {transform:translateY(0);opacity:1}
+}
+@media (min-width:650px) {
+  main {padding-top:28px}
+  .products {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="go('catalog')">
+    <div class="logo-word">PAN<span>PLAY</span></div>
+    <svg viewBox="0 0 105 15" aria-hidden="true">
+      <path d="M3 3 C24 15 65 15 91 3" fill="none" stroke="#2878f0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M83 2 L94 2 L90 11" fill="none" stroke="#2878f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="page active" id="catalog">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="7"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+      <input class="search" id="searchInput" placeholder="Поиск игр и приложений" oninput="renderProducts()">
+    </div>
+
+    <div class="categories" id="categories">
+      <button class="category active" onclick="setCategory('Все',this)">Все</button>
+      <button class="category" onclick="setCategory('Игры',this)">Игры</button>
+      <button class="category" onclick="setCategory('Аккаунты',this)">Аккаунты</button>
+      <button class="category" onclick="setCategory('Подписки',this)">Подписки</button>
+    </div>
+
+    <h1 class="section-title">Товары</h1>
+    <p class="disclaimer">PANPLAY · Цифровые товары. Не публикуйте личные данные и пароли в описании или чате.</p>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="page" id="purchases">
+    <h1 class="page-heading">Покупки</h1>
+    <div class="info-card">
+      <strong>Ваши покупки</strong>
+      <span class="secondary-text">Здесь будут отображаться приобретённые товары.</span>
+    </div>
+  </section>
+
+  <section class="page" id="sell">
+    <h1 class="page-heading">Продать товар</h1>
+    <p class="secondary-text">Создайте объявление для цифрового товара.</p>
+
+    <label class="form-label" for="productName">Название товара</label>
+    <input class="field" id="productName" placeholder="Например, цифровой продукт">
+
+    <label class="form-label" for="productCategory">Категория</label>
+    <select class="field" id="productCategory">
+      <option>Игры</option>
+      <option>Аккаунты</option>
+      <option>Подписки</option>
+    </select>
+
+    <label class="form-label" for="productPrice">Цена</label>
+    <input class="field" id="productPrice" type="number" min="1" placeholder="Введите цену">
+
+    <label class="form-label" for="productDescription">Описание</label>
+    <textarea class="field" id="productDescription" placeholder="Расскажите о товаре"></textarea>
+
+    <button class="primary-btn" onclick="publishProduct()">Опубликовать товар</button>
+    <p class="notice">Сейчас объявления сохраняются только в этой демонстрационной странице. Для публикации между разными пользователями понадобится серверная база данных.</p>
+  </section>
+
+  <section class="page" id="messages">
+    <h1 class="page-heading">Сообщения</h1>
+    <div class="empty">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      </div>
+      <strong>Пока нет сообщений</strong>
+      <p>Здесь будут ваши переписки.</p>
+    </div>
+  </section>
+
+  <section class="page" id="profile">
+    <h1 class="page-heading">Профиль</h1>
+    <div class="info-card">
+      <strong>Мой профиль</strong>
+      <span class="secondary-text">Войдите или зарегистрируйтесь, чтобы пользоваться профилем.</span>
+    </div>
+    <button class="primary-btn" onclick="alert('Регистрация будет подключена на следующем этапе.')">Войти / Регистрация</button>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="catalog" onclick="go('catalog')">
+    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+    <span>Поиск</span>
+  </button>
+
+  <button class="nav-item" data-page="purchases" onclick="go('purchases')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+    <span>Покупки</span>
+  </button>
+
+  <button class="nav-item" data-page="sell" onclick="go('sell')">
+    <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+    <span>Продать</span>
+  </button>
+
+  <button class="nav-item" data-page="messages" onclick="go('messages')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+    <span>Сообщения</span>
+  </button>
+
+  <button class="nav-item" data-page="profile" onclick="go('profile')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.6-3.4 2.8-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/></svg>
+    <span>Профиль</span>
+  </button>
+</nav>
+
+<div class="modal-backdrop" id="productModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-top">
+      <h2 id="modalName">Товар</h2>
+      <button class="close-btn" onclick="hideModal()">×</button>
+    </div>
+    <div class="secondary-text" id="modalCategory"></div>
+    <div class="modal-price" id="modalPrice"></div>
+    <p class="secondary-text" id="modalDescription"></p>
+    <button class="primary-btn" onclick="alert('Оплата пока не подключена.')">Купить</button>
+    <p class="notice">Это демонстрационная версия. Оплата и реальные сделки пока не подключены.</p>
+  </div>
+</div>
+
+<script>
+let products = [];
+let currentCategory = 'Все';
+
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === page);
+  });
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function setCategory(category, button) {
+  currentCategory = category;
+  document.querySelectorAll('.category').forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  renderProducts();
+}
+
+function renderProducts() {
+  const container = document.getElementById('products');
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  const filtered = products.filter(product => {
+    const matchesCategory = currentCategory === 'Все' || product.category === currentCategory;
+    const matchesSearch = product.name.toLowerCase().includes(search);
+    return matchesCategory && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+        </div>
+        <strong>${search ? 'Ничего не найдено' : 'Пока нет товаров'}</strong>
+        <p>${search ? 'Попробуйте изменить запрос.' : 'Когда пользователи опубликуют товары, они появятся здесь.'}</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+    <article class="product-card" onclick="showProduct(${product.id})">
+      <div class="product-image">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${escapeHTML(product.name)}</div>
+        <div class="product-price">${Number(product.price).toLocaleString('ru-RU')} ₽</div>
+        <div class="product-category">${escapeHTML(product.category)}</div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function publishProduct() {
+  const name = document.getElementById('productName').value.trim();
+  const category = document.getElementById('productCategory').value;
+  const price = Number(document.getElementById('productPrice').value);
+  const description = document.getElementById('productDescription').value.trim();
+
+  if (!name || !price || price < 1) {
+    alert('Укажите название товара и корректную цену.');
+    return;
+  }
+
+  products.unshift({
+    id: Date.now(),
+    name,
+    category,
+    price,
+    description
+  });
+
+  document.getElementById('productName').value = '';
+  document.getElementById('productPrice').value = '';
+  document.getElementById('productDescription').value = '';
+
+  currentCategory = 'Все';
+  document.querySelectorAll('.category').forEach((item, index) => {
+    item.classList.toggle('active', index === 0);
+  });
+
+  renderProducts();
+  go('catalog');
+  alert('Товар добавлен в демонстрационный каталог.');
+}
+
+function showProduct(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  document.getElementById('modalName').textContent = product.name;
+  document.getElementById('modalCategory').textContent = product.category;
+  document.getElementById('modalPrice').textContent = Number(product.price).toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('modalDescription').textContent = product.description || 'Описание отсутствует.';
+  document.getElementById('productModal').classList.add('show');
+}
+
+function hideModal() {
+  document.getElementById('productModal').classList.remove('show');
+}
+
+function closeModal(event) {
+  if (event.target.id === 'productModal') hideModal();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
+}
+
+renderProducts();
+</script>
+</body>
+</html>
